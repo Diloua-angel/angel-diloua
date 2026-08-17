@@ -1,0 +1,44 @@
+<section id="accueil" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      
+      <p class="eyebrow">$ whoami</p>
+      <h1>Développeuse<br /><span class="hero__accent">Full Stack</span></h1>
+      <p class="hero__pitch">
+        Passionnée par l'ingénierie logicielle et le design d'interfaces, je conçois des
+        applications web et mobiles de bout en bout. Mon quotidien allie la rigueur du
+        développement backend à la fluidité et au dynamisme des interfaces frontend modernes.
+      </p>
+
+      <div class="hero__actions">
+        <a [href]="mailtoLink" class="btn btn-primary">Me contacter <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a [href]="cvPath" download="CV-DILOUA-Angel.pdf" class="btn btn-ghost">
+          <i class="fas fa-download" aria-hidden="true"></i> Télécharger mon CV
+        </a>
+      </div>
+
+      <div class="hero__socials">
+        <a [href]="github" target="_blank" rel="noopener" class="pill"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+        <a [href]="linkedin" target="_blank" rel="noopener" class="pill"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a [href]="whatsapp" target="_blank" rel="noopener" class="pill pill--whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="editor">
+        <div class="editor__bar">
+          <span class="editor__dot editor__dot--red"></span>
+          <span class="editor__dot editor__dot--yellow"></span>
+          <span class="editor__dot editor__dot--green"></span>
+          <span class="editor__filename">profil.ts</span>
+        </div>
+        <pre class="editor__code"><code><span class="tok-kw">const</span> <span class="tok-var">developpeuse</span> = &#123;
+  <span class="tok-key">nom</span>: <span class="tok-str">'Angel Diloua'</span>,
+  <span class="tok-key">role</span>: <span class="tok-str">'Full Stack Developer'</span>,
+  <span class="tok-key">stack</span>: [<span class="tok-str">'Laravel'</span>, <span class="tok-str">'Angular'</span>, <span class="tok-str">'JS'</span>],
+  <span class="tok-key">disponible</span>: <span class="tok-bool">true</span>,
+&#125;;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

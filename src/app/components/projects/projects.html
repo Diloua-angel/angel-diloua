@@ -1,0 +1,44 @@
+<section id="projets" class="projects" aria-labelledby="projets-titre">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Réalisations</p>
+      <h2 id="projets-titre">Mes projets</h2>
+      <p>Une sélection de réalisations, du problème posé au code livré.</p>
+    </div>
+
+    <div class="projects__grid">
+      @for (p of projects; track p.title) {
+        <article class="project-card">
+          <div class="project-card__image-wrap">
+            <picture>
+              @if (p.imageWebp) {
+                <source type="image/webp" [srcset]="p.imageWebp" />
+              }
+              <img class="project-card__image" [src]="p.image" [alt]="'Capture d\'écran du projet ' + p.title" loading="lazy" decoding="async" draggable="false" width="1600" height="1000" />
+            </picture>
+            @if (p.githubUrl) {
+              <div class="project-card__overlay">
+                <a [href]="p.githubUrl" target="_blank" rel="noopener">
+                  <i class="fab fa-github" aria-hidden="true"></i> Code source
+                </a>
+              </div>
+            }
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__category">{{ p.category }}</span>
+            <h3>{{ p.title }}</h3>
+            <p class="project-card__desc">{{ p.description }}</p>
+            <div class="project-card__tags">
+              @for (t of p.techs; track t) {
+                <span class="tag">{{ t }}</span>
+              }
+            </div>
+            @if (p.demoUrl) {
+              <a [href]="p.demoUrl" target="_blank" rel="noopener" class="project-card__demo">Voir la démo →</a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

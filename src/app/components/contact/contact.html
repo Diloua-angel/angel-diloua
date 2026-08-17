@@ -1,0 +1,19 @@
+<section id="contact" class="contact" aria-labelledby="contact-titre">
+  <div class="container contact__box">
+    <p class="eyebrow">Travaillons ensemble</p>
+    <h2 id="contact-titre">Prêt à donner vie à vos projets ?</h2>
+    <p class="contact__text">
+      Vous avez un projet innovant à concevoir ou une opportunité de collaboration au
+      sein de vos équipes ? Discutons de la manière dont je peux vous apporter mon
+      expertise technique.
+    </p>
+
+    <div class="contact__links">
+      <a [href]="whatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Écrivez-moi sur WhatsApp
+      </a>
+      <a [href]="'mailto:' + email" class="btn btn-ghost">✉ {{ email }}</a>
+      <a [href]="linkedin" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+}
+
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer__links {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.site-footer__links a {
+  color: var(--muted);
+}
+
+.site-footer__links a:hover {
+  color: var(--caramel);
+}
+
+.site-footer__made {
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,228 @@
+/* ============================================================
+   ANGEL DILOUA — PORTFOLIO
+   Système de design : "Café & Code"
+   Palette café/espresso sobre, typo serif de caractère (Fraunces)
+   + sans-serif pour le texte (Inter) + mono pour le code (JetBrains Mono)
+   ============================================================ */
+
+:root {
+  /* Couleurs — tons café, pas de terracotta générique */
+  --espresso: #2f2115;       /* brun très foncé — texte fort, header */
+  --espresso-2: #4a3421;     /* brun foncé — accents, boutons */
+  --caramel: #a3672f;        /* caramel — liens, accents actifs */
+  --caramel-light: #c98f52;  /* caramel clair — hover */
+  --bg: #f6f0e6;             /* beige parchemin — fond de page */
+  --surface: #fffdf9;        /* surface carte, presque blanc chaud */
+  --surface-alt: #ede1cd;    /* surface alternée (bandes de section) */
+  --border: #e0d0b4;         /* lignes, séparateurs */
+  --text: #2a2018;           /* texte principal */
+  --muted: #6f6050;          /* texte secondaire */
+  --success: #4f6b45;
+
+  /* Typographie */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Échelle */
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+  --step-4: 3.5rem;
+  --step-5: 4.75rem;
+
+  /* Espacement / rayon */
+  --radius: 10px;
+  --radius-lg: 18px;
+  --section-pad: clamp(3.5rem, 8vw, 7rem);
+  --container: 1120px;
+
+  /* Ombre douce, chaude */
+  --shadow: 0 20px 40px -22px rgba(47, 33, 21, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base responsive font scaling for better reading on small/large screens */
+html { font-size: clamp(14px, 1.6vw, 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--espresso);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--caramel);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--caramel-light);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Tighter padding on very small screens */
+@media (max-width: 420px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  :root {
+    --section-pad: clamp(2rem, 8vw, 4rem);
+  }
+
+  .section-head {
+    max-width: 100%;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.75em;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.5em;
+  height: 1px;
+  background: var(--caramel);
+  display: inline-block;
+}
+
+/* Focus clavier visible partout — accessibilité */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85em 1.6em;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--espresso);
+  color: #fff8ee;
+}
+
+.btn-primary:hover {
+  background: var(--espresso-2);
+  color: #fff8ee;
+  box-shadow: var(--shadow);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--espresso);
+  color: var(--espresso);
+}
+
+.btn-ghost:hover {
+  background: var(--espresso);
+  color: #fff8ee;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--espresso-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+section {
+  padding: var(--section-pad) 0;
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Largeur de lecture confortable */
+::selection {
+  background: var(--caramel);
+  color: #fff8ee;
+}

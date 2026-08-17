@@ -1,0 +1,70 @@
+.contact {
+  background: var(--espresso);
+  border-radius: var(--radius-lg);
+  margin: 0 1.5rem;
+  color: #fff8ee;
+}
+
+.contact__box {
+  max-width: 640px;
+  text-align: left;
+}
+
+.contact .eyebrow {
+  color: var(--caramel-light);
+}
+
+.contact .eyebrow::before {
+  background: var(--caramel-light);
+}
+
+.contact h2 {
+  color: #fff8ee;
+}
+
+.contact__text {
+  color: rgba(255, 248, 238, 0.8);
+  font-size: 1.05rem;
+  max-width: 55ch;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact .btn-ghost {
+  border-color: rgba(255, 248, 238, 0.4);
+  color: #fff8ee;
+}
+
+.contact .btn-ghost:hover {
+  background: rgba(255, 248, 238, 0.12);
+  color: #fff8ee;
+}
+
+.contact .btn-primary {
+  background: var(--caramel);
+}
+
+.contact .btn-primary:hover {
+  background: var(--caramel-light);
+}
+
+.btn-whatsapp {
+  background: #3fa14a;
+  color: #fff8ee;
+}
+
+.btn-whatsapp:hover {
+  background: #4fb75c;
+  color: #fff8ee;
+}
+
+@media (max-width: 720px) {
+  .contact {
+    margin: 0 1rem;
+  }
+}

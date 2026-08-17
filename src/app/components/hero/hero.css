@@ -1,0 +1,240 @@
+.hero {
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+  background:
+    radial-gradient(700px 420px at 85% -10%, rgba(163, 103, 47, 0.14), transparent 60%),
+    var(--bg);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero__copy h1 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  letter-spacing: -0.01em;
+}
+
+.hero__accent {
+  color: var(--caramel);
+}
+
+.badge-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--espresso-2);
+  margin-bottom: 1.5rem;
+}
+
+.badge-premium i {
+  color: var(--caramel);
+}
+
+.hero__role {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--caramel);
+  margin-bottom: 1.25rem;
+}
+
+.hero__pitch {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.hero__socials {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--espresso-2);
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--caramel);
+  color: var(--caramel);
+  transform: translateY(-2px);
+}
+
+.pill--whatsapp:hover {
+  border-color: #4f9c5c;
+  color: #4f9c5c;
+}
+
+/* --- Élément signature : mini éditeur de code --- */
+.editor {
+  background: var(--espresso);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform: rotate(1.2deg);
+  animation: editor-in 0.7s ease both;
+}
+
+@keyframes editor-in {
+  from {
+    opacity: 0;
+    transform: rotate(1.2deg) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(1.2deg) translateY(0);
+  }
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.editor__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.editor__dot--red {
+  background: #d9776a;
+}
+
+.editor__dot--yellow {
+  background: #e0b15c;
+}
+
+.editor__dot--green {
+  background: #8fae6a;
+}
+
+.editor__filename {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgba(255, 248, 238, 0.55);
+}
+
+.editor__code {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #f2e6d4;
+  overflow-x: auto;
+}
+
+.tok-kw {
+  color: #e0a86f;
+}
+.tok-var {
+  color: #f2e6d4;
+}
+.tok-key {
+  color: #9fc0e0;
+}
+.tok-str {
+  color: #b7d197;
+}
+.tok-bool {
+  color: #d98b8b;
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editor {
+    transform: none;
+  }
+}
+
+/* Improved responsiveness for medium/small screens */
+@media (max-width: 700px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .hero__copy {
+    text-align: center;
+  }
+
+  .hero__pitch {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 56ch;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__socials {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    margin: 0 auto;
+    display: block;
+  }
+
+  .editor {
+    width: min(460px, 92%);
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    transform: none;
+  }
+
+  .editor__code {
+    font-size: 0.86rem;
+    padding: 1rem;
+  }
+}
+
+/* Very small screens: hide the decorative visual to prioritize content */
+@media (max-width: 420px) {
+  .hero__visual {
+    display: none;
+  }
+
+  .hero__copy h1 {
+    font-size: clamp(1.9rem, 6vw, 3rem);
+  }
+}

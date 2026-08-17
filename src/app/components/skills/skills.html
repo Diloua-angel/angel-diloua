@@ -1,0 +1,22 @@
+<section id="competences" class="skills" aria-labelledby="competences-titre">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Compétences</p>
+      <h2 id="competences-titre">Ma boîte à outils</h2>
+      <p>Les technologies que j'utilise au quotidien, organisées par domaine.</p>
+    </div>
+
+    <div class="skills__grid">
+      @for (group of groups; track group.category) {
+        <div class="skills__card">
+          <h3>{{ group.category }}</h3>
+          <div class="skills__tags">
+            @for (item of group.items; track item) {
+              <span class="tag">{{ item }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

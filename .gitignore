@@ -1,0 +1,6 @@
+/dist
+/node_modules
+.angular/cache
+.vscode/
+.DS_Store
+*.log

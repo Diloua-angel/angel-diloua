@@ -1,0 +1,27 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__bar">
+    <a href="#contenu-principal" class="header__brand" (click)="closeMenu()">
+      <span class="header__mark">AD</span>
+      <span class="header__name">Angel Diloua</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="menu-principal"
+      aria-label="Ouvrir le menu de navigation"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header__nav" id="menu-principal" [class.header__nav--open]="menuOpen()">
+      <a href="#a-propos" (click)="closeMenu()">À propos</a>
+      <a href="#competences" (click)="closeMenu()">Compétences</a>
+      <a href="#projets" (click)="closeMenu()">Projets</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+      <a href="#contact" class="btn btn-primary header__cta" (click)="closeMenu()">Me contacter</a>
+    </nav>
+  </div>
+</header>
