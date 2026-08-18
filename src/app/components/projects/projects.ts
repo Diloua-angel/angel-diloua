@@ -5,7 +5,7 @@ import { PROJECTS, Project } from '../../data/projects';
   selector: 'app-projects',
   standalone: true,
   templateUrl: './projects.html',
-  styleUrl: './projects.css',
+  styleUrls: ['./projects.css'],
 })
 export class Projects {
   projects: Project[] = PROJECTS;

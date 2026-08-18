@@ -12,6 +12,6 @@ import { Footer } from './components/footer/footer';
   standalone: true,
   imports: [Header, Hero, About, Skills, Projects, Contact, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrls: ['./app.css'],
 })
 export class App {}

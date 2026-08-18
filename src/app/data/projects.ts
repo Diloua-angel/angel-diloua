@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
       'Application complète de gestion des notes, calcul automatique des moyennes, des rangs et génération automatisée de bulletins scolaires.',
     techs: ['Laravel', 'PostgreSQL', 'Tailwind CSS'],
     demoUrl: '',
-    githubUrl: 'https://github.com/Diloua-angel',
+    githubUrl: 'https://github.com/Diloua-angel/projet_eduschool',
     image: 'assets/projets/tableau .png',
   },
   {

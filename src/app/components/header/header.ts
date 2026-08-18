@@ -4,7 +4,7 @@ import { Component, HostListener, signal } from '@angular/core';
   selector: 'app-header',
   standalone: true,
   templateUrl: './header.html',
-  styleUrl: './header.css',
+  styleUrls: ['./header.css'],
 })
 export class Header {
   scrolled = signal(false);

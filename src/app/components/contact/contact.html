@@ -1,19 +1,36 @@
-<section id="contact" class="contact" aria-labelledby="contact-titre">
-  <div class="container contact__box">
-    <p class="eyebrow">Travaillons ensemble</p>
-    <h2 id="contact-titre">Prêt à donner vie à vos projets ?</h2>
-    <p class="contact__text">
-      Vous avez un projet innovant à concevoir ou une opportunité de collaboration au
-      sein de vos équipes ? Discutons de la manière dont je peux vous apporter mon
-      expertise technique.
-    </p>
+<section id="contact" class="contact"> 
+  <div class="contact__box"> 
+    <h2>Me contacter</h2> 
+    <p class="contact__text">Vous pouvez envoyer un message via le formulaire ci-dessous ou utiliser l'un des moyens rapides.</p>
 
     <div class="contact__links">
-      <a [href]="whatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i> Écrivez-moi sur WhatsApp
+      <a class="btn btn-whatsapp" href="https://wa.me/237687490079" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.373 0 .1 4.373.1 11 0 14 1 16 3 18l-1 5 5-1c2 2 4 3 7 3 6.627 0 11.9-4.373 11.9-11.9 0-3.2-1.2-6.2-3.4-8.6zM12 20c-2.2 0-4.2-.6-5.9-1.6l-.4-.2-3.1.6.7-3.1-.3-.4A8.9 8.9 0 0 1 3 11c0-5 4-9 9-9s9 4 9 9-4 9-9 9zm4.3-6.7c-.2-.1-1.2-.6-1.4-.7-.2-.1-.4-.1-.6.1s-.7.7-.9.9c-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.3.1-.1.1-.2.2-.3.1-.1.1-.2 0-.4-.1-.2-.6-1.5-.8-2.1-.2-.6-.4-.6-.6-.6-.2 0-.4 0-.6 0-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.3 3.1c.2.2 2 3.1 4.9 4.3 1.7.7 2.7.9 3.6.7.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.2-.2-.4-.3z"/></svg>
+        WhatsApp
       </a>
-      <a [href]="'mailto:' + email" class="btn btn-ghost">✉ {{ email }}</a>
-      <a [href]="linkedin" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/angel-diloua-2a5b81256" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8h4.5V24h-4.5zM8.98 8h4.32v2.16h.06c.6-1.14 2.06-2.34 4.24-2.34 4.54 0 5.38 2.98 5.38 6.86V24h-4.5v-7.2c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.76 1.86-2.76 3.78V24h-4.5z"/></svg>
+        LinkedIn
+      </a>
     </div>
+
+    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()"> 
+      <input formControlName="name" placeholder="Votre nom" /> 
+      <input formControlName="email" type="email" placeholder="Votre email" /> 
+      <textarea formControlName="message" placeholder="Votre message"></textarea> 
+
+      <!-- Piège anti-robot : invisible pour un humain (voir CSS) --> 
+      <input formControlName="website" class="hp" tabindex="-1" autocomplete="off" /> 
+
+      <div class="contact__actions">
+        <button class="btn btn-primary" type="submit" [disabled]="status() === 'sending'"> 
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+          {{ status() === 'sending' ? 'Envoi…' : 'Envoyer' }} 
+        </button>
+      </div>
+
+      <p class="ok" *ngIf="status() === 'ok'">Message envoyé, merci !</p>
+      <p class="err" *ngIf="status() === 'error'">{{ errorMessage() }}</p>
+    </form>
   </div>
 </section>

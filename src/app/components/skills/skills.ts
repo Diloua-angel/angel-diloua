@@ -9,7 +9,7 @@ interface SkillGroup {
   selector: 'app-skills',
   standalone: true,
   templateUrl: './skills.html',
-  styleUrl: './skills.css',
+  styleUrls: ['./skills.css'],
 })
 export class Skills {
   groups: SkillGroup[] = [
@@ -17,6 +17,7 @@ export class Skills {
     { category: 'Back-end', items: ['PHP', 'Laravel', 'C# (.NET)'] },
     { category: 'Données', items: ['PostgreSQL', 'MySQL', 'SQLite'] },
     { category: 'Outils & design', items: ['Figma', 'GitHub', 'GitLab', 'Git', 'Vercel', 'Canva'] },
-     { category: 'Outils IA', items: ['Claude', 'Copilot', 'Antigravity', 'Google Stitch', 'Blackbox Ai'] },
+    { category: 'Outils IA', items: ['Claude', 'Copilot', 'Antigravity', 'Google Stitch', 'Blackbox Ai'] },
+    { category: 'Réseaux & sécurité', items: ['Administration des systèmes', 'TCP/IP', 'DNS', 'DHCP', 'Cisco' , 'Authentification', 'Chiffrement'] },
   ];
 }

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-hero',
   standalone: true,
   templateUrl: './hero.html',
-  styleUrl: './hero.css',
+  styleUrls: ['./hero.css'],
 })
 export class Hero {
   email = 'angelinediloua@gmail.com';
