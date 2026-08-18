@@ -19,10 +19,11 @@
   --muted: #6f6050;          /* texte secondaire */
   --success: #4f6b45;
 
-  /* Typographie */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Typographie — uniformisation vers Segoe UI (Semibold pour accents) */
+  --font-display: 'Segoe UI', 'Segoe UI Semibold', system-ui, -apple-system, sans-serif;
+  --font-body: 'Segoe UI', 'Segoe UI Semibold', system-ui, -apple-system, sans-serif;
+  /* garder monospace pour vrais blocs de code si besoin, mais par défaut utiliser Segoe UI */
+  --font-mono: 'Segoe UI', 'Segoe UI Semibold', ui-monospace, monospace;
 
   /* Échelle */
   --step-0: 1rem;
@@ -85,7 +86,8 @@ h4 {
   color: var(--espresso);
   line-height: 1.15;
   margin: 0 0 0.5em;
-  font-weight: 600;
+  /* titres plus marqués */
+  font-weight: 700;
 }
 
 p {
@@ -128,7 +130,7 @@ img {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -137,6 +139,7 @@ img {
   align-items: center;
   gap: 0.5em;
   margin-bottom: 0.75em;
+  font-weight: 600;
 }
 
 .eyebrow::before {
@@ -197,7 +200,7 @@ button:focus-visible,
 }
 
 .tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   padding: 0.3em 0.7em;
   border-radius: 999px;

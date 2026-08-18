@@ -1,12 +1,20 @@
 .contact {
   background: var(--espresso);
   border-radius: var(--radius-lg);
-  margin: 0 1.5rem;
   color: #fff8ee;
+  /* full-bleed technique: étendre la section jusqu'aux bords de la fenêtre
+     tout en gardant le contenu centré via .contact__box */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  padding: var(--section-pad) 1.5rem;
 }
 
 .contact__box {
-  max-width: 800px;
+  max-width: 1100px;
   text-align: left;
   margin: 0 auto;
   padding: 2rem;
@@ -135,7 +143,12 @@
 
 @media (max-width: 720px) {
   .contact {
+    /* revenir à un comportement classique sur mobile pour éviter overflow */
+    position: static;
+    width: auto;
     margin: 0 1rem;
+    padding: 2rem 1rem;
+    border-radius: var(--radius-lg);
   }
   .contact__form {
     grid-template-columns: 1fr;
