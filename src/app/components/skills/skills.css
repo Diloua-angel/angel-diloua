@@ -1,29 +1,95 @@
 .skills {
   background: var(--surface-alt);
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .skills__card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-}
-
-.skills__card h3 {
-  font-size: 1.05rem;
-  margin-bottom: 1rem;
-}
-
-.skills__tags {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 9.75rem;
+  padding: 1.5rem 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: center;
+  cursor: default;
+  animation: skill-card-in 0.55s both;
+  animation-delay: calc(var(--skill-index) * 0.045s);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.skills__card:hover {
+  border-color: var(--caramel-light);
+  background: #fff;
+  box-shadow: 0 16px 28px -20px rgba(47, 33, 21, 0.65);
+  transform: translateY(-0.4rem);
+}
+
+.skills__card img {
+  width: 3.2rem;
+  height: 3.2rem;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.skills__card:hover img {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.skill-label,
+.skill-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@keyframes skill-card-in {
+  from { opacity: 0; transform: translateY(1rem) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 900px) {
+  .skills__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .skills__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .skills__card {
+    min-height: 8.5rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .skills__card img {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+
+  .skill-label,
+  .skill-name {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__card,
+  .skills__card img {
+    animation: none;
+    transition: none;
+  }
 }

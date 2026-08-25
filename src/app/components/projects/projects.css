@@ -32,7 +32,7 @@
 .project-card__image-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background: transparent;
   transition: transform 0.3s ease;
@@ -102,6 +102,45 @@
 .project-card__desc {
   color: var(--muted);
   font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.85em;
+}
+
+.project-card__desc--expanded {
+  display: block;
+  overflow: visible;
+}
+
+.project-card__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  margin-top: 0.15rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--caramel);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card__more:hover {
+  border-color: var(--caramel);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.project-card__more:active,
+.project-card__demo:active,
+.project-card__source:active {
+  transform: translateY(1px);
 }
 
 .project-card__tags {
@@ -111,9 +150,49 @@
   margin-top: 0.5rem;
 }
 
-.project-card__demo {
-  display: inline-block;
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
   margin-top: 1rem;
+}
+
+.project-card__demo,
+.project-card__source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius);
   font-weight: 600;
   font-size: 0.9rem;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-card__demo {
+  gap: 0.45rem;
+  border: 1px solid var(--espresso-2);
+  background: var(--espresso-2);
+  color: #fff8ee;
+}
+
+.project-card__demo:hover {
+  background: var(--espresso);
+  color: #fff8ee;
+  transform: translateY(-1px);
+}
+
+.project-card__source {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.project-card__source:hover {
+  border-color: var(--caramel);
+  background: var(--surface-alt);
+  color: var(--espresso);
+  transform: translateY(-1px);
 }

@@ -1,20 +1,18 @@
 <section id="competences" class="skills" aria-labelledby="competences-titre">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Compétences</p>
-      <h2 id="competences-titre">Ma boîte à outils</h2>
-      <p>Les technologies que j'utilise au quotidien, organisées par domaine.</p>
+      <h2 id="competences-titre">Technologies &amp; Outils</h2>
     </div>
 
     <div class="skills__grid">
-      @for (group of groups; track group.category) {
-        <div class="skills__card">
-          <h3>{{ group.category }}</h3>
-          <div class="skills__tags">
-            @for (item of group.items; track item) {
-              <span class="tag">{{ item }}</span>
-            }
-          </div>
+      @for (item of skills; track item.name; let index = $index) {
+        <div class="skills__card" role="listitem" [style.--skill-index]="index" [attr.aria-label]="item.name" [title]="item.name">
+          @if (item.icon) {
+            <img [src]="item.icon.startsWith('http') ? item.icon : 'https://cdn.simpleicons.org/' + item.icon" [alt]="item.name" loading="lazy" (error)="onIconError(item)">
+          } @else {
+            <span class="skill-name">{{ item.name }}</span>
+          }
+          <span class="skill-label">{{ item.name }}</span>
         </div>
       }
     </div>

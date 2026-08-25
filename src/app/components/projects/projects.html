@@ -27,15 +27,31 @@
           <div class="project-card__body">
             <span class="project-card__category">{{ p.category }}</span>
             <h3>{{ p.title }}</h3>
-            <p class="project-card__desc">{{ p.description }}</p>
+            <p class="project-card__desc" [class.project-card__desc--expanded]="isDescriptionExpanded(p.title)">
+              {{ p.description }}
+            </p>
+            <button
+              type="button"
+              class="project-card__more"
+              [attr.aria-expanded]="isDescriptionExpanded(p.title)"
+              [attr.aria-label]="(isDescriptionExpanded(p.title) ? 'Réduire' : 'Lire') + ' la description de ' + p.title"
+              (click)="toggleDescription(p.title)"
+            >
+              {{ isDescriptionExpanded(p.title) ? 'Voir moins' : 'Voir plus' }}
+            </button>
             <div class="project-card__tags">
               @for (t of p.techs; track t) {
                 <span class="tag">{{ t }}</span>
               }
             </div>
-            @if (p.demoUrl) {
-              <a [href]="p.demoUrl" target="_blank" rel="noopener" class="project-card__demo">Voir la démo →</a>
-            }
+            <div class="project-card__actions">
+              @if (p.demoUrl) {
+                <a [href]="p.demoUrl" target="_blank" rel="noopener noreferrer" class="project-card__demo">Voir la démo <span aria-hidden="true">→</span></a>
+              }
+              @if (p.githubUrl) {
+                <a [href]="p.githubUrl" target="_blank" rel="noopener noreferrer" class="project-card__source">Code source</a>
+              }
+            </div>
           </div>
         </article>
       }

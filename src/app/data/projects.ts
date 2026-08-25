@@ -13,34 +13,57 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+
   {
-    title: 'Gestion Scolaire Académique',
-    category: 'Application Web',
+    title: 'Calao-Doré',
+    category: 'Site Vitrine',
     description:
-      'Application complète de gestion des notes, calcul automatique des moyennes, des rangs et génération automatisée de bulletins scolaires.',
-    techs: ['Laravel', 'PostgreSQL', 'Tailwind CSS'],
-    demoUrl: '',
-    githubUrl: 'https://github.com/Diloua-angel/projet_eduschool',
-    image: 'assets/projets/tableau .png',
+      'site vitrine d\'un restaurant spécialisé dans la cuisine traditionnelle africaine, mettant en avant les plats, l\'histoire et la culture culinaire de la région.',
+    techs: ['Angular', 'Vercel', 'GitHub', 'CSS3', 'Git'],
+    demoUrl: 'https://calao-dore.vercel.app/',
+    githubUrl: 'https://github.com/Diloua-angel/calao-dor-.git',
+    image: 'assets/projets/image.png',
+  },
+    {
+    title: 'Délice de Douala',
+    category: 'Site web',
+    description:
+      'site web permettant à un utilisateur de donner son avis sur un restaurant, de consulter les avis des autres utilisateurs et de découvrir les plats proposés par le restaurant.',
+    techs: ['Angular', 'CSS3', 'Vercel', 'GitHub', 'Git', 'HTML5', 'JavaScript'],
+    demoUrl: 'https://delice-douala-swart.vercel.app/',
+    githubUrl: 'https://github.com/Diloua-angel/delice-douala.git',
+    image: 'assets/projets/image1.png',
   },
   {
-    title: 'PharmaGestion',
-    category: 'Logiciel Métier',
+    title: 'ChatDocs OHADA',
+    category: 'Assistant IA',
     description:
-      'Système complet de suivi des stocks de médicaments, gestion avancée des fournisseurs, alertes de péremption et historique des transactions.',
-    techs: ['HTML5', 'PHP', 'CSS', 'MySQL'],
-    demoUrl: '',
-    githubUrl: 'https://github.com/Diloua-angel',
-    image: 'assets/projets/pharma.png',
+      'Application web d\'un assistant IA pour la documentation juridique OHADA, permettant aux utilisateurs de poser des questions et d\'obtenir des réponses précises sur les textes juridiques et les procédures légales conformément aux lois camerounaises.',
+    techs: ['Angular', 'FastAPI', 'Render', 'GitHub', 'Git'],
+    demoUrl: 'https://chatdocs-web.onrender.com',
+    githubUrl: 'https://github.com/ODC-ANGULAR-TALENT-LAB/Projet-de-Groupe-ChatDoc-OHADA-.git',
+    image: 'assets/projets/chatdocs.jpeg',
   },
   {
     title: 'Portfolio Professionnel Responsive',
     category: 'Site Vitrine / Portfolio',
     description:
-      "Conception et développement d'un portfolio personnel : interface moderne, Bento Grid asymétrique, mode sombre/clair persistant et animations fluides au défilement.",
+      "Portfolio professionnel responsive, mettant en avant mes compétences, mes projets et l'expérience d'une développeuse web, avec une navigation fluide et un design moderne.",
     techs: ['HTML5 / CSS3', 'JavaScript', 'UI Premium'],
-    demoUrl: '',
-    githubUrl: 'https://github.com/Diloua-angel',
+    demoUrl: 'https://angeldiloua.vercel.app/',
+    githubUrl: 'https://github.com/Diloua-angel/premium_portfolio.git',
     image: 'assets/projets/portfolio.png',
   },
+  {
+    title: 'Gestion Scolaire Académique',
+    category: 'Application Web',
+    description:
+      'Application complète de gestion des notes, calcul automatique des moyennes, des rangs et génération automatisée de bulletins scolaires.',
+    techs: ['Laravel', 'PostgreSQL', 'Tailwind CSS', 'Tabler', 'GitHub', 'Git', ],
+    demoUrl: '',
+    githubUrl: 'https://github.com/Diloua-angel/projet_eduschool',
+    image: 'assets/projets/tableau .png',
+  },
+
+  
 ];
