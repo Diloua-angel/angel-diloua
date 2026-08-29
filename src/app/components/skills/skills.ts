@@ -19,7 +19,7 @@ interface Skill {
 export class Skills {
   groups: SkillGroup[] = [
     { category: 'Front-end', items: [
-      { name: 'HTML5', icon: 'html5' }, { name: 'CSS3', icon: 'css3' },
+      { name: 'HTML5', icon: 'html5' },
       { name: 'JavaScript', icon: 'javascript' }, { name: 'Tailwind CSS', icon: 'tailwindcss' },
       { name: 'Angular', icon: 'angular' }, { name: 'Bootstrap', icon: 'bootstrap' },
     ] },
@@ -38,11 +38,10 @@ export class Skills {
     ] },
     { category: 'Outils IA', items: [
       { name: 'Claude', icon: 'claude' }, { name: 'Copilot', icon: 'githubcopilot' },
-      { name: 'Antigravity', icon: 'google' }, { name: 'Google Stitch', icon: 'google' }, { name: 'Blackbox AI', icon: 'artificialintelligence' },
     ] },
     { category: 'Réseaux & sécurité', items: [
-      { name: 'Administration des systèmes', icon: 'linux' }, { name: 'TCP/IP', icon: 'network' },
-      { name: 'DNS', icon: 'dns' }, { name: 'DHCP', icon: 'server' }, { name: 'Cisco', icon: 'cisco' },
+      { name: 'Administration des systèmes', icon: 'linux' },
+        { name: 'Cisco', icon: 'cisco' },
       { name: 'Authentification', icon: 'auth0' }, { name: 'Chiffrement', icon: 'letsencrypt' },
     ] },
   ];
