@@ -33,7 +33,6 @@ export class Skills {
       { name: 'Figma', icon: 'figma' }, { name: 'GitHub', icon: 'github' }, { name: 'GitLab', icon: 'gitlab' },
       { name: 'Git', icon: 'git' }, { name: 'Vercel', icon: 'vercel' },
       { name: 'Canva', icon: 'https://api.iconify.design/simple-icons:canva.svg' },
-      { name: 'CapCut', icon: 'https://api.iconify.design/simple-icons:capcut.svg' },
       { name: 'Photoshop', icon: 'https://api.iconify.design/simple-icons:adobephotoshop.svg' },
     ] },
     { category: 'Outils IA', items: [
